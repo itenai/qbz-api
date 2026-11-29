@@ -1,9 +1,7 @@
 // =====================================================================
-// EDIT THESE TWO LINES
+// EDIT THIS LINE TO MATCH YOUR SERVER URL
 // =====================================================================
 var API_BASE = "https://qbz-api.fly.dev";
-// Quality options: "27" (Hi-Res), "7" (24-bit), "6" (CD), "5" (MP3)
-var QUALITY = "6"; 
 // =====================================================================
 
 function call(path, options) {
@@ -31,6 +29,11 @@ function findQobuzTrack(t) {
   var d2 = r2.json();
   var items2 = (d2 && d2.tracks && d2.tracks.items) || [];
   return items2.length ? items2[0] : null;
+}
+
+function formatId(label, fallback) {
+  var m = /\((\d+)\)\s*$/.exec(label || '');
+  return m ? m[1] : String(fallback);
 }
 
 function parseLrc(lrc) {
@@ -84,8 +87,12 @@ myspoti.provide('lyrics', function (track) {
 myspoti.provide('audio-source', function (track) {
   var qt = findQobuzTrack(track);
   if (!qt) return null;
+  
+  // Orpheon handles the perNetwork logic automatically here!
+  var fmt = formatId(myspoti.settings.get('quality'), 6);
+  
   var r = call('/qobuz/tracks/' + encodeURIComponent(qt.id) +
-               '/file-url?format_id=' + QUALITY, { timeout: 14000 });
+               '/file-url?format_id=' + fmt, { timeout: 14000 });
   if (!r.ok) return null;
   var body = r.json();
   if (!body || !body.url) return null;
@@ -93,10 +100,10 @@ myspoti.provide('audio-source', function (track) {
     url: body.url,
     mimeType: body.mime_type || undefined,
     durationMs: body.duration ? body.duration * 1000 : undefined,
-    codec: QUALITY === '5' ? 'mp3' : 'flac',
+    codec: fmt === '5' ? 'mp3' : 'flac',
     bitDepth: body.bit_depth,
     sampleRate: body.sample_rate,
-    source: qualityLabel(body.bit_depth, body.sample_rate, QUALITY)
+    source: qualityLabel(body.bit_depth, body.sample_rate, fmt)
   };
   if (myspoti.features && myspoti.features.indexOf('audio.expires') >= 0) {
     answer.expiresInMs = 5 * 60 * 1000;
@@ -107,14 +114,17 @@ myspoti.provide('audio-source', function (track) {
 myspoti.provide('download-source', function (track) {
   var qt = findQobuzTrack(track);
   if (!qt) return null;
+  
+  var fmt = formatId(myspoti.settings.get('dlQuality'), 6);
+  
   var r = call('/qobuz/tracks/' + encodeURIComponent(qt.id) +
-               '/file-url?format_id=' + QUALITY, { timeout: 28000 });
+               '/file-url?format_id=' + fmt, { timeout: 28000 });
   if (!r.ok) return null;
   var body = r.json();
   if (!body || !body.url) return null;
   return [{
     url: body.url,
-    format: QUALITY === '5' ? 'mp3' : 'flac',
+    format: fmt === '5' ? 'mp3' : 'flac',
     bitDepth: body.bit_depth,
     sampleRate: body.sample_rate,
     provider: 'Qobuz',
