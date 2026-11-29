@@ -1,0 +1,23 @@
+{
+  "id": "io.github.you.qobuz",
+  "name": "Qobuz",
+  "version": "1.0.3",
+  "versionCode": 4,
+  "apiVersion": 1,
+  "author": "You",
+  "description": "Qobuz lyrics, streaming and downloads through your own API.",
+  "category": "playback",
+  "tags": ["qobuz", "hi-res", "lossless", "flac", "streaming"],
+  "main": "main.js",
+  "icon": "icon.png",
+  "homepage": "https://github.com/you/qobuz-orpheon",
+
+  "actions": [
+    { "name": "lyrics.provide",  "why": "Lyrics from Qobuz" },
+    { "name": "audio.source",    "why": "Streams the song from your Qobuz account" },
+    { "name": "download.source", "why": "Downloads the song from your Qobuz account" },
+    { "name": "network",
+      "hosts": ["qbz-api.fly.dev"],
+      "why": "Talks to your Qobuz API" }
+  ]
+}
