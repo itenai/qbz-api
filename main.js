@@ -1,7 +1,7 @@
 // =====================================================================
 // EDIT THIS LINE TO MATCH YOUR SERVER URL
 // =====================================================================
-var API_BASE = "https://qbz-api.fly.dev";
+var API_BASE = "https://qbz-mirror.fly.dev";
 // =====================================================================
 
 function call(path, options) {
