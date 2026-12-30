@@ -1,10 +1,10 @@
 {
   "id": "io.github.you.qobuz",
   "name": "Qobuz",
-  "version": "1.0.4",
-  "versionCode": 5,
+  "version": "1.0.5",
+  "versionCode": 6,
   "apiVersion": 1,
-  "author": "You",
+  "author": "Mr deepseek",
   "description": "Qobuz lyrics, streaming and downloads through your own API.",
   "category": "playback",
   "tags": ["qobuz", "hi-res", "lossless", "flac", "streaming"],
